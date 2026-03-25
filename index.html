@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sector Technical Heatmap</title>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        #chart {
+            width: 100%;
+            max-width: 900px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        h2 { margin-bottom: 10px; color: #38bdf8; }
+        .legend { font-size: 12px; margin-top: 10px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <h2>Market Sector Technical Analysis</h2>
+    <div id="chart"></div>
+    <div class="legend">
+        Green = Bullish (Above SMA / RSI > 60) | Red = Bearish (Below SMA / RSI < 40)
+    </div>
+
+    <script>
+        // Mock Data: In a real app, you'd fetch this from an API like Yahoo Finance or AlphaVantage
+        // Value 0-100 scale: 100 is very bullish, 0 is very bearish
+        const sectorData = [
+            { name: 'IT Sector', data: [
+                { x: 'SMA 20', y: 85 }, { x: 'SMA 50', y: 70 }, { x: 'RSI > 30', y: 65 }, { x: 'MACD', y: 80 }
+            ]},
+            { name: 'Banking', data: [
+                { x: 'SMA 20', y: 40 }, { x: 'SMA 50', y: 45 }, { x: 'RSI > 30', y: 35 }, { x: 'MACD', y: 30 }
+            ]},
+            { name: 'Pharma', data: [
+                { x: 'SMA 20', y: 55 }, { x: 'SMA 50', y: 60 }, { x: 'RSI > 30', y: 50 }, { x: 'MACD', y: 52 }
+            ]},
+            { name: 'Crude Oil', data: [
+                { x: 'SMA 20', y: 20 }, { x: 'SMA 50', y: 25 }, { x: 'RSI > 30', y: 15 }, { x: 'MACD', y: 10 }
+            ]},
+            { name: 'Construction', data: [
+                { x: 'SMA 20', y: 75 }, { x: 'SMA 50', y: 80 }, { x: 'RSI > 30', y: 90 }, { x: 'MACD', y: 85 }
+            ]},
+            { name: 'Power', data: [
+                { x: 'SMA 20', y: 65 }, { x: 'SMA 50', y: 55 }, { x: 'RSI > 30', y: 70 }, { x: 'MACD', y: 60 }
+            ]}
+        ];
+
+        var options = {
+            series: sectorData,
+            chart: {
+                height: 450,
+                type: 'heatmap',
+                toolbar: { show: false }
+            },
+            dataLabels: {
+                enabled: true,
+                style: { colors: ['#fff'] }
+            },
+            colors: ["#008FFB"],
+            plotOptions: {
+                heatmap: {
+                    shadeIntensity: 0.5,
+                    radius: 0,
+                    useFillColorAsStroke: true,
+                    colorScale: {
+                        ranges: [
+                            { from: 0, to: 35, name: 'Extreme Bearish', color: '#ef4444' },
+                            { from: 36, to: 50, name: 'Weak', color: '#f97316' },
+                            { from: 51, to: 70, name: 'Neutral/Positive', color: '#eab308' },
+                            { from: 71, to: 100, name: 'Strong Bullish', color: '#22c55e' }
+                        ]
+                    }
+                }
+            },
+            xaxis: {
+                type: 'category',
+                labels: { style: { colors: '#94a3b8' } }
+            },
+            yaxis: {
+                labels: { style: { colors: '#94a3b8' } }
+            },
+            tooltip: {
+                theme: 'dark'
+            }
+        };
+
+        var chart = new ApexCharts(document.querySelector("#chart"), options);
+        chart.render();
+    </script>
+</body>
+</html>
